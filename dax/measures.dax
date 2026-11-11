@@ -1,0 +1,178 @@
+/*
+    DAX Measures Definition File
+    Project: Sales-Analytics-PowerBI
+    Dataset: Sales Data (Cleaned transactions)
+*/
+
+// ==========================================
+// 1. CORE SALES METRICS
+// ==========================================
+
+Total Sales = 
+SUMX(
+    'Sales Data',
+    'Sales Data'[Quantity] * 'Sales Data'[Unit Price]
+)
+
+/*
+    Business Purpose:
+    Computes total gross sales revenue across all completed and ongoing transactions.
+    
+    DAX Logic:
+    Uses SUMX as an iterator function to calculate line-item amounts (Quantity * Unit Price)
+    at row context before summing them into the filter context.
+    
+    Validation Result:
+    ₹10,83,200 (~₹10.83 Lakhs)
+*/
+
+
+Total Orders = 
+COUNTROWS('Sales Data')
+
+/*
+    Business Purpose:
+    Measures the overall order count / transaction volume processed by the business.
+    
+    DAX Logic:
+    Counts physical rows in 'Sales Data' respecting the active filter context.
+    
+    Validation Result:
+    20 orders
+*/
+
+
+Total Quantity = 
+SUM('Sales Data'[Quantity])
+
+/*
+    Business Purpose:
+    Evaluates total inventory volume sold.
+    
+    DAX Logic:
+    Standard column-level aggregation summing all units in the Quantity column.
+    
+    Validation Result:
+    39 units
+*/
+
+
+Average Order Value = 
+DIVIDE(
+    [Total Sales],
+    [Total Orders],
+    0
+)
+
+/*
+    Business Purpose:
+    Calculates the average revenue generated per transaction (AOV).
+    
+    DAX Logic:
+    Uses DIVIDE to protect against potential division-by-zero errors when filters return 0 orders.
+    
+    Validation Result:
+    ₹54,160.00 (~₹54.16K)
+*/
+
+
+// ==========================================
+// 2. FULFILLMENT & ORDER STATUS METRICS
+// ==========================================
+
+Delivered Orders = 
+CALCULATE(
+    [Total Orders],
+    'Sales Data'[Status] = "Delivered"
+)
+
+/*
+    Business Purpose:
+    Identifies successfully completed deliveries.
+    
+    DAX Logic:
+    Evaluates [Total Orders] within an altered filter context where Status equals "Delivered".
+    
+    Validation Result:
+    15 orders (75.0% fulfillment rate)
+*/
+
+
+Cancelled Orders = 
+CALCULATE(
+    [Total Orders],
+    'Sales Data'[Status] = "Cancelled"
+)
+
+/*
+    Business Purpose:
+    Monitors dropped or revoked customer orders.
+    
+    DAX Logic:
+    Evaluates [Total Orders] within an altered filter context where Status equals "Cancelled".
+    
+    Validation Result:
+    1 order (5.0%)
+*/
+
+
+Shipped Orders = 
+CALCULATE(
+    [Total Orders],
+    'Sales Data'[Status] = "Shipped"
+)
+
+/*
+    Business Purpose:
+    Tracks orders in transit to customers.
+    
+    Validation Result:
+    3 orders (15.0%)
+*/
+
+
+Pending Orders = 
+CALCULATE(
+    [Total Orders],
+    'Sales Data'[Status] = "Pending"
+)
+
+/*
+    Business Purpose:
+    Tracks orders awaiting fulfillment or payment confirmation.
+    
+    Validation Result:
+    1 order (5.0%)
+*/
+
+
+Cancellation Rate = 
+DIVIDE(
+    [Cancelled Orders],
+    [Total Orders],
+    0
+)
+
+/*
+    Business Purpose:
+    Determines transaction failure / customer attrition proportion.
+    
+    Validation Result:
+    5.0% (1 / 20)
+*/
+
+
+Delivery Rate = 
+DIVIDE(
+    [Delivered Orders],
+    [Total Orders],
+    0
+)
+
+/*
+    Business Purpose:
+    Evaluates order fulfillment efficiency.
+    
+    Validation Result:
+    75.0% (15 / 20)
+*/

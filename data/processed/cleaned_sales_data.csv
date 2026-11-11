@@ -1,0 +1,21 @@
+Order ID,Customer Name,Email,Region,Product,Quantity,Unit Price,Order Date,Delivery Date,Status,Payment Method,Feedback Score,Total Amount
+1001,Rahul,rahul@gmail.com,North,Laptop,2,55000.00,2026-01-05,2026-01-08,Delivered,UPI,5,110000.00
+1002,Priya,priya@gmail.com,West,Phone,3,22000.00,2026-01-07,2026-01-10,Delivered,Card,4,66000.00
+1003,Amit,amit@gmail.com,South,Tablet,1,30000.00,2026-01-10,2026-01-14,Delivered,UPI,5,30000.00
+1004,Sneha,sneha@gmail.com,East,Laptop,1,60000.00,2026-01-12,2026-01-18,Delivered,Net Banking,4,60000.00
+1005,Vikram,vikram@gmail.com,North,Phone,2,25000.00,2026-01-15,2026-01-20,Delivered,Card,3,50000.00
+1006,Neha,neha@gmail.com,West,Headphones,4,3500.00,2026-01-18,2026-01-21,Delivered,UPI,5,14000.00
+1007,Arjun,arjun@gmail.com,South,Laptop,1,58000.00,2026-01-20,2026-01-25,Shipped,UPI,4,58000.00
+1008,Kavya,kavya@gmail.com,East,Phone,2,24000.00,2026-01-22,2026-01-27,Delivered,Card,5,48000.00
+1009,Rohan,rohan@gmail.com,North,Tablet,2,28000.00,2026-01-25,2026-01-30,Pending,UPI,,56000.00
+1010,Ananya,ananya@gmail.com,West,Laptop,1,62000.00,2026-01-28,2026-02-03,Delivered,Card,4,62000.00
+1011,Rahul,rahul@gmail.com,North,Laptop,2,55000.00,2026-01-05,2026-01-08,Delivered,UPI,5,110000.00
+1012,Meera,meera@gmail.com,South,Phone,3,22000.00,2026-02-02,2026-02-06,Delivered,UPI,4,66000.00
+1013,Dev,dev@gmail.com,East,Headphones,1,3200.00,2026-02-05,2026-02-09,Shipped,Card,3,3200.00
+1014,Pooja,pooja@gmail.com,West,Tablet,2,29000.00,2026-02-08,2026-02-13,Delivered,UPI,5,58000.00
+1015,Sahil,sahil@gmail.com,North,Phone,1,23000.00,2026-02-10,2026-02-15,Cancelled,Card,2,23000.00
+1016,Isha,isha@gmail.com,South,Laptop,2,57000.00,2026-02-12,2026-02-18,Delivered,Net Banking,5,114000.00
+1017,Manish,manish@gmail.com,East,Phone,2,23500.00,2026-02-15,2026-02-20,Delivered,UPI,4,47000.00
+1018,Tanya,tanya@gmail.com,West,Headphones,5,3600.00,2026-02-18,2026-02-22,Delivered,Card,5,18000.00
+1019,Karan,karan@gmail.com,North,Tablet,1,31000.00,2026-02-20,2026-02-25,Shipped,UPI,4,31000.00
+1020,Simran,simran@gmail.com,South,Laptop,1,59000.00,2026-02-22,2026-02-28,Delivered,Card,5,59000.00
