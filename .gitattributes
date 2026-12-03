@@ -1,0 +1,2 @@
+# Power Query M files are not Wolfram Language
+*.m linguist-detectable=false
